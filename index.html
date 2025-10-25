@@ -1,7 +1,14 @@
-/* --- General Body/Container Styles --- */
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание</title>
+    <style>
+      
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f5f5; /* Light grey background */
+    background-color: #f5f5f5;
     padding: 20px;
 }
 
@@ -13,10 +20,9 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* --- Header Grid (Times) --- */
+
 .header {
     display: grid;
-    /* 1st column for the day labels, then 11 columns for the time slots */
     grid-template-columns: 80px repeat(11, 1fr); 
     text-align: center;
     font-weight: bold;
@@ -33,18 +39,18 @@ body {
 }
 
 .time-slot:first-child {
-    background-color: #fff; /* Empty corner cell */
+    background-color: #fff;
     border-right: 1px solid #333;
 }
 
-/* --- Day Row Grid --- */
+
 .day-row {
     display: grid;
-    /* Matches the header grid for alignment */
+   
     grid-template-columns: 80px repeat(11, 1fr); 
     border-bottom: 1px solid #ccc;
-    min-height: 80px; /* Ensures a decent height for each row */
-    position: relative; /* Needed for absolute positioning of class blocks */
+    min-height: 80px;
+    position: relative; 
 }
 
 .day-label {
@@ -60,9 +66,8 @@ body {
     line-height: 1.2;
 }
 
-/* --- Class Block Styles --- */
+
 .class-block {
-    /* Required for class blocks to fit into the grid cells */
     padding: 8px;
     margin: 2px;
     border-radius: 4px;
@@ -76,7 +81,7 @@ body {
     align-items: center;
     line-height: 1.2;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    /* grid-column: start / span number_of_slots is applied in HTML */
+  
 }
 
 .class-block small {
@@ -86,28 +91,143 @@ body {
     opacity: 0.8;
 }
 
-/* --- Color Styles (Matching the image) --- */
+
 .lightblue {
-    background-color: #c9e6ff; /* A shade of light blue */
+    background-color: #c9e6ff;
     border: 1px solid #8ccaff;
 }
 .orange {
-    background-color: #ffdaaa; /* A shade of orange */
+    background-color: #ffdaaa; 
     border: 1px solid #ffbb66;
 }
 .purple {
-    background-color: #d8c2ff; /* A shade of purple */
+    background-color: #d8c2ff; 
     border: 1px solid #b380ff;
 }
 .green {
-    background-color: #c4f0c4; /* A shade of green */
+    background-color: #c4f0c4; 
     border: 1px solid #88e688;
 }
 .pink {
-    background-color: #ffc2d8; /* A shade of pink */
+    background-color: #ffc2d8; 
     border: 1px solid #ff80b3;
 }
 .grey {
-    background-color: #e0e0e0; /* A shade of grey */
+    background-color: #e0e0e0; 
     border: 1px solid #b0b0b0;
 }
+    </style>
+</head>
+<body>
+
+<div class="timetable-container">
+    <div class="header">
+        <div class="time-slot"></div> <div class="time-slot">1<br>8:30 am - 9:15 am</div>
+        <div class="time-slot">2<br>9:20 am - 10:05 am</div>
+        <div class="time-slot">3<br>10:20 am - 11:05 am</div>
+        <div class="time-slot">4<br>11:10 am - 11:55 am</div>
+        <div class="time-slot">5<br>12:00 pm - 12:45 pm</div>
+        <div class="time-slot">6<br>12:50 pm - 1:35 pm</div>
+        <div class="time-slot">7<br>1:40 pm - 2:25 pm</div>
+        <div class="time-slot">8<br>2:35 pm - 3:20 pm</div>
+        <div class="time-slot">9<br>3:25 pm - 4:10 pm</div>
+        <div class="time-slot">10<br>4:15 pm - 5:00 pm</div>
+        <div class="time-slot">11<br>5:05 pm - 5:50 pm</div>
+    </div>
+    
+    <div class="day-row">
+        <div class="day-label">Mo<br>20/10</div>
+        
+        <div class="class-block lightblue" style="grid-column: 2 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау<br><small>Таңқожаова Жаңсая</small>
+        </div>
+        <div class="class-block orange" style="grid-column: 4 / span 1;">
+            Факультативтік ағылшын тілі
+        </div>
+        <div class="class-block lightblue" style="grid-column: 5 / span 1;">
+            KM3.OH 3.1 3.3. Web-бағдарламау
+        </div>
+        <div class="class-block purple" style="grid-column: 6 / span 1;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+        <div class="class-block lightblue" style="grid-column: 8 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау<br><small>Таңқожаова Жаңсая</small>
+        </div>
+    </div>
+
+    <div class="day-row">
+        <div class="day-label">Tu<br>21/10</div>
+        <div class="class-block lightblue" style="grid-column: 2 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау<br><small>Таңқожаова Жаңсая</small>
+        </div>
+        <div class="class-block green" style="grid-column: 5 / span 1;">
+            ЖММ1. Дене қасиеттерін дамыту және жетілдіру
+        </div>
+        <div class="class-block lightblue" style="grid-column: 8 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау<br><small>Таңқожаова Жаңсая</small>
+        </div>
+        <div class="class-block purple" style="grid-column: 10 / span 2;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+    </div>
+    
+    <div class="day-row">
+        <div class="day-label">We<br>22/10</div>
+        <div class="class-block orange" style="grid-column: 2 / span 1;">
+            КМ1. ОН1.1-1.3. Кат
+        </div>
+        <div class="class-block purple" style="grid-column: 4 / span 1;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+        <div class="class-block lightblue" style="grid-column: 5 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау
+        </div>
+        <div class="class-block lightblue" style="grid-column: 8 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау
+        </div>
+    </div>
+
+    <div class="day-row">
+        <div class="day-label">Th<br>23/10</div>
+        <div class="class-block orange" style="grid-column: 2 / span 1;">
+            КМ1. ОН1.1-1.3. Кат
+        </div>
+        <div class="class-block purple" style="grid-column: 4 / span 1;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+        <div class="class-block lightblue" style="grid-column: 5 / span 1;">
+            KM3.OH 3.1 3.3. Web-бағдарламау
+        </div>
+        <div class="class-block pink" style="grid-column: 7 / span 1;">
+            Tc
+        </div>
+        <div class="class-block grey" style="grid-column: 8 / span 2;">
+            КМ1.ОН 1.4. Іскерлік мақсатта өтініш шетел тілін қолдану
+        </div>
+        <div class="class-block purple" style="grid-column: 10 / span 2;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+    </div>
+
+    <div class="day-row">
+        <div class="day-label">Fr<br>24/10</div>
+        <div class="class-block orange" style="grid-column: 2 / span 1;">
+            КМ1. ОН1.1-1.3. Кат
+        </div>
+        <div class="class-block lightblue" style="grid-column: 3 / span 1;">
+            KM3.OH 3.1 3.3. Web-бағдарламау
+        </div>
+        <div class="class-block purple" style="grid-column: 4 / span 1;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+        <div class="class-block green" style="grid-column: 5 / span 2;">
+            ЖММ1. Дене қасиеттерін дамыту және жетілдіру
+        </div>
+        <div class="class-block lightblue" style="grid-column: 8 / span 2;">
+            KM3.OH 3.1-3.3. Web-бағдарламау
+        </div>
+        <div class="class-block purple" style="grid-column: 10 / span 2;">
+            KM2. OH 2.1-2.3.Math
+        </div>
+    </div>
+</div>
