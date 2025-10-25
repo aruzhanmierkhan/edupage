@@ -1,0 +1,113 @@
+/* --- General Body/Container Styles --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5; /* Light grey background */
+    padding: 20px;
+}
+
+.timetable-container {
+    max-width: 1200px;
+    margin: auto;
+    border: 1px solid #ccc;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Header Grid (Times) --- */
+.header {
+    display: grid;
+    /* 1st column for the day labels, then 11 columns for the time slots */
+    grid-template-columns: 80px repeat(11, 1fr); 
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 2px solid #333;
+}
+
+.time-slot {
+    padding: 10px 5px;
+    border-right: 1px solid #eee;
+    font-size: 0.75em;
+    line-height: 1.2;
+    background-color: #e9e9e9;
+    color: #333;
+}
+
+.time-slot:first-child {
+    background-color: #fff; /* Empty corner cell */
+    border-right: 1px solid #333;
+}
+
+/* --- Day Row Grid --- */
+.day-row {
+    display: grid;
+    /* Matches the header grid for alignment */
+    grid-template-columns: 80px repeat(11, 1fr); 
+    border-bottom: 1px solid #ccc;
+    min-height: 80px; /* Ensures a decent height for each row */
+    position: relative; /* Needed for absolute positioning of class blocks */
+}
+
+.day-label {
+    padding: 10px 5px;
+    text-align: center;
+    font-weight: bold;
+    background-color: #f7f7f7;
+    border-right: 2px solid #333;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+}
+
+/* --- Class Block Styles --- */
+.class-block {
+    /* Required for class blocks to fit into the grid cells */
+    padding: 8px;
+    margin: 2px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    text-align: center;
+    overflow: hidden;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    /* grid-column: start / span number_of_slots is applied in HTML */
+}
+
+.class-block small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* --- Color Styles (Matching the image) --- */
+.lightblue {
+    background-color: #c9e6ff; /* A shade of light blue */
+    border: 1px solid #8ccaff;
+}
+.orange {
+    background-color: #ffdaaa; /* A shade of orange */
+    border: 1px solid #ffbb66;
+}
+.purple {
+    background-color: #d8c2ff; /* A shade of purple */
+    border: 1px solid #b380ff;
+}
+.green {
+    background-color: #c4f0c4; /* A shade of green */
+    border: 1px solid #88e688;
+}
+.pink {
+    background-color: #ffc2d8; /* A shade of pink */
+    border: 1px solid #ff80b3;
+}
+.grey {
+    background-color: #e0e0e0; /* A shade of grey */
+    border: 1px solid #b0b0b0;
+}
